@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Receitas de Natal — Gostosas, Fáceis e Cheias de Tradição</title>
+  <style>
+    /* ===== RESET E VARIÁVEIS DE DESIGN ===== */
+    :root {
+      --red-primary: #9B1B1B;
+      --red-dark: #7F1D1D;
+      --red-deep: #5C1111;
+      --red-soft: #FDF2F2;
+      --gold: #D4AF37;
+      --gold-light: #F3E5AB;
+      --gold-dark: #B45309;
+      --cream: #FFFDF9;
+      --cream-alt: #FAF4EB;
+      --pine: #1B4332;
+      --pine-soft: #EDF5F1;
+      --text-main: #2B211E;
+      --text-muted: #5C4F4A;
+      --white: #FFFFFF;
+      --border: #EAE0D5;
+      --shadow-sm: 0 2px 8px rgba(43, 33, 30, 0.06);
+      --shadow-md: 0 10px 28px rgba(43, 33, 30, 0.09);
+      --shadow-lg: 0 20px 48px rgba(92, 17, 17, 0.22);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --font-serif: Georgia, 'Times New Roman', Times, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--cream);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Trava global para impedir que qualquer SVG renderize gigante */
+    svg {
+      display: inline-block;
+      flex-shrink: 0;
+      max-width: 100%;
+    }
+
+    .icon-sm {
+      width: 18px;
+      height: 18px;
+    }
+
+    .icon-md {
+      width: 24px;
+      height: 24px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ===== 1. BARRA DE AVISO NO TOPO ===== */
+    .top-bar {
+      background: linear-gradient(90deg, var(--pine) 0%, #245540 50%, var(--pine) 100%);
+      color: var(--white);
+      text-align: center;
+      padding: 10px 16px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .top-bar span {
+      color: var(--gold-light);
+      font-weight: 700;
+    }
+
+    /* ===== 2. HERO SECTION ===== */
+    .hero {
+      background: radial-gradient(circle at 80% 25%, #B22222 0%, var(--red-primary) 42%, var(--red-dark) 80%, var(--red-deep) 100%);
+      color: var(--white);
+      padding: 64px 0 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(212, 175, 55, 0.14) 1px, transparent 1px);
+      background-size: 28px 28px;
+      opacity: 0.55;
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      color: var(--gold-light);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 7px 14px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.1rem, 4.2vw, 3.35rem);
+      line-height: 1.14;
+      font-weight: 700;
+      margin-bottom: 18px;
+      color: var(--white);
+    }
+
+    .hero h1 .highlight {
+      color: var(--gold-light);
+      font-style: italic;
+    }
+
+    .hero-subtitle {
+      font-size: 1.08rem;
+      color: rgba(255, 253, 249, 0.9);
+      margin-bottom: 24px;
+      max-width: 560px;
+    }
+
+    .hero-benefits {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+
+    .hero-benefits li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.96rem;
+      color: #FFF7E6;
+    }
+
+    .hero-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: var(--red-deep);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #F0CB5A 0%, var(--gold) 55%, #C49A24 100%);
+      color: #3A160B;
+      font-size: 1.02rem;
+      font-weight: 800;
+      padding: 16px 30px;
+      border-radius: var(--radius-sm);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 15px 22px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: var(--gold-light);
+    }
+
+    .hero-note {
+      margin-top: 14px;
+      font-size: 0.82rem;
+      color: rgba(255, 247, 230, 0.8);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ===== MOCKUP 3D DA CAPA DO EBOOK ===== */
+    .book-stage {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      perspective: 1200px;
+      padding: 10px 0;
+    }
+
+    .book-mockup {
+      width: 100%;
+      max-width: 310px;
+      aspect-ratio: 3 / 4.15;
+      background: linear-gradient(155deg, #A91D1D 0%, var(--red-dark) 58%, #4F0E0E 100%);
+      border-radius: 6px 16px 16px 6px;
+      position: relative;
+      transform: rotateY(-12deg) rotateX(4deg);
+      box-shadow:
+        -12px 0 0 #470C0C,
+        -14px 4px 12px rgba(0, 0, 0, 0.35),
+        18px 26px 46px rgba(0, 0, 0, 0.45);
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      transition: transform 0.35s ease;
+    }
+
+    .book-mockup:hover {
+      transform: rotateY(-4deg) rotateX(2deg) translateY(-4px);
+    }
+
+    .book-spine-highlight {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 12px;
+      height: 100%;
+      background: linear-gradient(90deg, rgba(0,0,0,0.35), rgba(255,255,255,0.12), transparent);
+      border-radius: 6px 0 0 6px;
+      pointer-events: none;
+    }
+
+    .book-frame {
+      position: absolute;
+      inset: 12px;
+      border: 1.5px solid rgba(212, 175, 55, 0.65);
+      border-radius: 4px 10px 10px 4px;
+      pointer-events: none;
+    }
+
+    .book-top {
+      position: relative;
+      z-index: 1;
+      padding-top: 8px;
+    }
+
+    .book-pill {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--red-deep);
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .book-title {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      line-height: 1.12;
+      color: var(--gold-light);
+      text-shadow: 0 2px 6px rgba(0,0,0,0.35);
+      margin-bottom: 10px;
+    }
+
+    .book-divider {
+      width: 60px;
+      height: 2px;
+      background: var(--gold);
+      margin: 12px auto;
+    }
+
+    .book-subtitle {
+      font-size: 0.85rem;
+      color: rgba(255, 253, 249, 0.92);
+      font-weight: 500;
+      line-height: 1.45;
+    }
+
+    .book-emblem {
+      position: relative;
+      z-index: 1;
+      width: 68px;
+      height: 68px;
+      margin: 0 auto;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.25), rgba(212, 175, 55, 0.06));
+      border: 1.5px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-light);
+    }
+
+    .book-footer {
+      position: relative;
+      z-index: 1;
+      padding-bottom: 6px;
+    }
+
+    .book-footer-tags {
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      font-weight: 700;
+    }
+
+    .book-footer-sub {
+      font-size: 0.75rem;
+      color: rgba(255, 253, 249, 0.78);
+      margin-top: 6px;
+    }
+
+    /* ===== CABEÇALHOS DE SEÇÃO ===== */
+    .section {
+      padding: 76px 0;
+    }
+
+    .section-alt {
+      background-color: var(--cream-alt);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 48px;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--red-primary);
+      background: var(--red-soft);
+      border: 1px solid rgba(155, 27, 27, 0.14);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .section-header h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+      color: var(--red-dark);
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+    }
+
+    /* ===== 3. CARDS DAS 5 CATEGORIAS ===== */
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .cat-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 28px 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .cat-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--gold);
+    }
+
+    .cat-card.featured {
+      grid-column: span 2;
+      background: linear-gradient(135deg, #FFFFFF 0%, #FFF9F2 100%);
+      border-color: rgba(212, 175, 55, 0.55);
+    }
+
+    .cat-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .cat-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .cat-icon.pine { background: var(--pine-soft); color: var(--pine); }
+    .cat-icon.red { background: var(--red-soft); color: var(--red-primary); }
+    .cat-icon.gold { background: #FDF6E3; color: var(--gold-dark); }
+
+    .cat-count {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .cat-count.pine { background: var(--pine-soft); color: var(--pine); }
+    .cat-count.red { background: var(--red-soft); color: var(--red-dark); }
+    .cat-count.gold { background: #FDF6E3; color: var(--gold-dark); }
+
+    .cat-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.38rem;
+      color: var(--red-dark);
+      margin-bottom: 10px;
+    }
+
+    .cat-card p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .cat-foot {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid #F2EBE2;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--pine);
+    }
+
+    .summary-strip {
+      margin-top: 30px;
+      background: var(--red-primary);
+      color: var(--white);
+      border-radius: var(--radius-md);
+      padding: 18px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .summary-strip p {
+      font-size: 0.98rem;
+      font-weight: 500;
+    }
+
+    .summary-strip strong {
+      color: var(--gold-light);
+    }
+
+    /* ===== 4. DICAS DE OURO ===== */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .tip-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tip-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--red-soft);
+      color: var(--red-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .tip-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      color: var(--red-dark);
+      margin-bottom: 6px;
+    }
+
+    .tip-card p {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+    }
+
+    /* ===== 5. SEÇÃO DE OFERTA E PREÇO ===== */
+    .offer-box {
+      max-width: 720px;
+      margin: 0 auto;
+      background: linear-gradient(160deg, var(--red-primary) 0%, var(--red-dark) 55%, var(--red-deep) 100%);
+      color: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 46px 36px;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+      border: 2px solid rgba(212, 175, 55, 0.7);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .offer-tag {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--red-deep);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .offer-box h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+      color: var(--white);
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+
+    .offer-desc {
+      color: rgba(255, 253, 249, 0.88);
+      font-size: 0.98rem;
+      max-width: 520px;
+      margin: 0 auto 26px;
+    }
+
+    .offer-list {
+      list-style: none;
+      max-width: 480px;
+      margin: 0 auto 30px;
+      text-align: left;
+      display: grid;
+      gap: 10px;
+    }
+
+    .offer-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.95rem;
+      color: #FFF7E6;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 10px 14px;
+      border-radius: 10px;
+    }
+
+    .price-block {
+      margin-bottom: 26px;
+    }
+
+    .price-old {
+      font-size: 0.92rem;
+      color: rgba(255, 253, 249, 0.7);
+      text-decoration: line-through;
+      margin-bottom: 4px;
+    }
+
+    .price-main {
+      font-family: var(--font-serif);
+      font-size: clamp(2.8rem, 6vw, 4rem);
+      font-weight: 700;
+      color: var(--gold-light);
+      line-height: 1;
+    }
+
+    .price-main small {
+      font-size: 1.4rem;
+      vertical-align: super;
+      margin-right: 4px;
+    }
+
+    .price-sub {
+      font-size: 0.84rem;
+      color: rgba(255, 253, 249, 0.82);
+      margin-top: 8px;
+    }
+
+    .offer-cta {
+      width: 100%;
+      max-width: 420px;
+      font-size: 1.08rem;
+      padding: 18px 28px;
+    }
+
+    .guarantee-badge {
+      margin: 26px auto 0;
+      max-width: 480px;
+      background: rgba(27, 67, 50, 0.55);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: var(--radius-sm);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+    }
+
+    .guarantee-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: var(--red-deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .guarantee-badge strong {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--gold-light);
+    }
+
+    .guarantee-badge span {
+      font-size: 0.82rem;
+      color: rgba(255, 253, 249, 0.86);
+    }
+
+    /* ===== 6. FAQ ACORDEÃO ===== */
+    .faq-list {
+      max-width: 780px;
+      margin: 0 auto;
+      display: grid;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+
+    .faq-item.open {
+      border-color: var(--gold);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      text-align: left;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--red-dark);
+      cursor: pointer;
+    }
+
+    .faq-arrow {
+      width: 24px;
+      height: 24px;
+      color: var(--red-primary);
+      transition: transform 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    .faq-item.open .faq-arrow {
+      transform: rotate(180deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.28s ease;
+    }
+
+    .faq-answer-inner {
+      padding: 0 22px 20px;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      line-height: 1.6;
+      border-top: 1px solid #F5EFE6;
+      padding-top: 14px;
+    }
+
+    /* ===== 7. RODAPÉ ===== */
+    .footer {
+      background: #2A0B0B;
+      color: rgba(255, 253, 249, 0.78);
+      text-align: center;
+      padding: 36px 20px;
+      border-top: 3px solid var(--gold);
+      font-size: 0.85rem;
+    }
+
+    .footer strong {
+      color: var(--gold-light);
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .footer p + p {
+      margin-top: 6px;
+      font-size: 0.8rem;
+      color: rgba(255, 253, 249, 0.6);
+    }
+
+    /* ===== RESPONSIVIDADE ===== */
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 40px;
+      }
+
+      .hero-subtitle {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-benefits {
+        max-width: 440px;
+        margin-left: auto;
+        margin-right: auto;
+        text-align: left;
+      }
+
+      .hero-actions, .hero-note {
+        justify-content: center;
+      }
+
+      .book-mockup {
+        max-width: 270px;
+        transform: rotateY(0) rotateX(0);
+      }
+
+      .categories-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .cat-card.featured {
+        grid-column: span 2;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        padding: 44px 0 56px;
+      }
+
+      .section {
+        padding: 56px 0;
+      }
+
+      .categories-grid,
+      .tips-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cat-card.featured {
+        grid-column: span 1;
+      }
+
+      .offer-box {
+        padding: 34px 20px;
+      }
+
+      .btn-primary,
+      .btn-secondary {
+        width: 100%;
+      }
+
+      .summary-strip {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .guarantee-badge {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. BARRA DE AVISO NO TOPO -->
+  <div class="top-bar">
+    <span>Oferta Especial de Natal</span> — Acesso Imediato ao Ebook Completo com 32 Receitas!
+  </div>
+
+  <!-- 2. HERO SECTION -->
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-badge">
+          <svg class="icon-sm" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 7.1-1.01L12 2z"/>
+          </svg>
+          Edição Especial • 32 Receitas
+        </div>
+
+        <h1>
+          Receitas de Natal:<br />
+          <span class="highlight">Gostosas, Fáceis e Cheias de Tradição</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          Monte uma ceia completa e inesquecível sem estresse na cozinha. Um guia prático com medidas exatas, ingredientes fáceis de encontrar e passo a passo simples para toda a família celebrar junta.
+        </p>
+
+        <ul class="hero-benefits">
+          <li>
+            <span class="hero-check">
+              <svg class="icon-sm" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </span>
+            32 receitas organizadas em 5 categorias completas
+          </li>
+          <li>
+            <span class="hero-check">
+              <svg class="icon-sm" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </span>
+            Medidas exatas e rendimento indicado em cada preparo
+          </li>
+          <li>
+            <span class="hero-check">
+              <svg class="icon-sm" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </span>
+            Dicas de ouro para adiantar tudo e aproveitar a festa
+          </li>
+        </ul>
+
+        <div class="hero-actions">
+          <a href="#oferta" class="btn-primary">
+            Quero o Ebook Agora
+            <svg class="icon-sm" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+          <a href="#categorias" class="btn-secondary">Ver as categorias</a>
+        </div>
+
+        <p class="hero-note">
+          <svg class="icon-sm" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          Compra segura • Acesso digital imediato no celular ou computador
+        </p>
+      </div>
+
+      <!-- Mockup 3D da Capa -->
+      <div class="book-stage" aria-label="Capa ilustrativa do ebook Receitas de Natal">
+        <div class="book-mockup">
+          <div class="book-spine-highlight"></div>
+          <div class="book-frame"></div>
+
+          <div class="book-top">
+            <span class="book-pill">32 Receitas</span>
+            <h2 class="book-title">Receitas<br />de Natal</h2>
+            <div class="book-divider"></div>
+            <p class="book-subtitle">Gostosas, Fáceis e<br />Cheias de Tradição</p>
+          </div>
+
+          <div class="book-emblem">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2l2.4 5.2L20 8l-4 3.9.9 5.6L12 14.8l-4.9 2.7.9-5.6L4 8l5.6-.8L12 2z"/>
+            </svg>
+          </div>
+
+          <div class="book-footer">
+            <p class="book-footer-tags">Tradição • Carinho • Sabor</p>
+            <p class="book-footer-sub">Guia completo em 5 categorias</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3. O QUE VOCÊ VAI ENCONTRAR NO EBOOK -->
+  <section id="categorias" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Conteúdo Completo</span>
+        <h2>O que você vai encontrar no Ebook</h2>
+        <p>
+          Um cardápio equilibrado com <strong>32 receitas selecionadas</strong> divididas em 5 categorias, pensado para você montar uma ceia inesquecível do início ao fim.
+        </p>
+      </div>
+
+      <div class="categories-grid">
+        <!-- Categoria 1 -->
+        <article class="cat-card">
+          <div>
+            <div class="cat-top">
+              <div class="cat-icon pine">
+                <svg class="icon-md" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 2L9 9H2l5.5 4L5.5 21 12 17l6.5 4-2-8L22 9h-7L12 2z"/>
+                </svg>
+              </div>
+              <span class="cat-count pine">6 receitas</span>
+            </div>
+            <h3>Entradas e Saladas</h3>
+            <p>
+              Opções leves, coloridas e saborosas para abrir a noite de Natal, receber os convidados com carinho e encantar logo no primeiro prato.
+            </p>
+          </div>
+          <div class="cat-foot">
+            <svg class="icon-sm" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            Práticas para adiantar na véspera
+          </div>
+        </article>
+
+        <!-- Categoria 2 -->
+        <article class="cat-card">
+          <div>
+            <div class="cat-top">
+              <div class="cat-icon red">
+                <svg class="icon-md" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 13h18M5 13a7 7 0 0 1 14 0M12 4v2M8 19h8"/>
+                </svg>
+              </div>
+              <span class="cat-count red">8 receitas</span>
+            </div>
+            <h3>Pratos Principais</h3>
+            <p>
+              As estrelas da mesa natalina: preparos suculentos, bem temperados e com orientações claras de ponto e tempo de forno para impressionar toda a família.
+            </p>
+          </div>
+          <div class="cat-foot">
+            <svg class="icon-sm" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            Clássicos e opções variadas
+          </div>
+        </article>
+
+        <!-- Categoria 3 -->
+        <article class="cat-card">
+          <div>
+            <div class="cat-top">
+              <div class="cat-icon gold">
+                <svg class="icon-md" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <polyline points="12 7 12 12 15 15"></polyline>
+                </svg>
+              </div>
+              <span class="cat-count gold">6 receitas</span>
+            </div>
+            <h3>Acompanhamentos</h3>
+            <p>
+              Guarnições aromáticas, cremosas e coloridas que harmonizam com os pratos principais e deixam a mesa ainda mais farta e bonita.
+            </p>
+          </div>
+          <div class="cat-foot">
+            <svg class="icon-sm" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            Equilíbrio de sabor e textura
+          </div>
+        </article>
+
+        <!-- Categoria 4 -->
+        <article class="cat-card featured">
+          <div>
+            <div class="cat-top">
+              <div class="cat-icon red">
+                <svg class="icon-md" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                </svg>
+              </div>
+              <span class="cat-count red">10 receitas</span>
+            </div>
+            <h3>Sobremesas e Doces</h3>
+            <p>
+              A parte mais aguardada da celebração: preparos gelados, assados, opções crocantes e sabores marcantes com o verdadeiro gostinho de Natal para encerrar a ceia com chave de ouro ou até presentear quem você ama.
+            </p>
+          </div>
+          <div class="cat-foot">
+            <svg class="icon-sm" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            A maior seção do ebook, com opções para todos os gostos
+          </div>
+        </article>
+
+        <!-- Categoria 5 -->
+        <article class="cat-card">
+          <div>
+            <div class="cat-top">
+              <div class="cat-icon pine">
+                <svg class="icon-md" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
+                  <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
+                  <line x1="6" y1="1" x2="6" y2="4"></line>
+                  <line x1="10" y1="1" x2="10" y2="4"></line>
+                  <line x1="14" y1="1" x2="14" y2="4"></line>
+                </svg>
+              </div>
+              <span class="cat-count pine">2 receitas</span>
+            </div>
+            <h3>Bebidas</h3>
+            <p>
+              Preparos especiais e acolhedores — incluindo uma opção quente e uma opção refrescante sem álcool — para brindar o Natal com toda a família.
+            </p>
+          </div>
+          <div class="cat-foot">
+            <svg class="icon-sm" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            Ideal para adultos e crianças
+          </div>
+        </article>
+      </div>
+
+      <div class="summary-strip">
+        <p>Total de <strong>32 receitas completas</strong> organizadas em <strong>5 categorias</strong> — tudo em um único guia digital.</p>
+        <a href="#oferta" class="btn-primary" style="padding: 12px 22px; font-size: 0.92rem;">Garantir meu acesso</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. POR QUE ESTE GUIA FACILITA A SUA CEIA / DICAS DE OURO -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Dicas de Ouro</span>
+        <h2>Por que este guia facilita a sua ceia</h2>
+        <p>
+          Além das receitas, você recebe orientações práticas de organização para cozinhar com tranquilidade e aproveitar a noite ao lado de quem ama.
+        </p>
+      </div>
+
+      <div class="tips-grid">
+        <div class="tip-card">
+          <div class="tip-badge">
+            <svg class="icon-md" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+          </div>
+          <div>
+            <h3>Preparo antecipado na véspera</h3>
+            <p>Saiba exatamente o que pode ser temperado, montado ou gelado um dia antes para liberar o seu tempo na noite de Natal.</p>
+          </div>
+        </div>
+
+        <div class="tip-card">
+          <div class="tip-badge">
+            <svg class="icon-md" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v18"></path>
+              <path d="M5 8h14"></path>
+              <path d="M5 16h14"></path>
+            </svg>
+          </div>
+          <div>
+            <h3>Medidas exatas e sem erro</h3>
+            <p>Todas as proporções estão claras em xícaras, colheres e gramas, facilitando a lista de compras e garantindo o ponto certo.</p>
+          </div>
+        </div>
+
+        <div class="tip-card">
+          <div class="tip-badge">
+            <svg class="icon-md" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <polyline points="12 7 12 12 15 14"></polyline>
+            </svg>
+          </div>
+          <div>
+            <h3>Descanso das carnes antes de fatiar</h3>
+            <p>Orientações simples de temperatura e tempo de descanso antes do corte para que cada prato principal chegue suculento à mesa.</p>
+          </div>
+        </div>
+
+        <div class="tip-card">
+          <div class="tip-badge">
+            <svg class="icon-md" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+              <line x1="4" y1="10" x2="20" y2="10"></line>
+              <line x1="8" y1="7" x2="8.01" y2="7"></line>
+              <line x1="12" y1="7" x2="12.01" y2="7"></line>
+            </svg>
+          </div>
+          <div>
+            <h3>Ordem inteligente do forno</h3>
+            <p>Dicas práticas para organizar os assados mesmo em fornos pequenos: prato principal primeiro e acompanhamentos depois.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. OFERTA E PREÇO -->
+  <section id="oferta" class="section">
+    <div class="container">
+      <div class="offer-box">
+        <span class="offer-tag">Oferta Especial de Natal</span>
+        <h2>Leve o Ebook Completo com Acesso Imediato</h2>
+        <p class="offer-desc">
+          Tenha na palma da mão o guia definitivo para planejar e preparar uma ceia farta, saborosa e cheia de tradição.
+        </p>
+
+        <ul class="offer-list">
+          <li>
+            <svg class="icon-sm" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F3E5AB" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            32 receitas natalinas divididas em 5 categorias
+          </li>
+          <li>
+            <svg class="icon-sm" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F3E5AB" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            Tabela de medidas em xícaras, colheres e gramas
+          </li>
+          <li>
+            <svg class="icon-sm" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F3E5AB" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            Dicas de ouro para organizar o tempo e o forno
+          </li>
+          <li>
+            <svg class="icon-sm" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F3E5AB" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            Arquivo digital em PDF para ver no celular ou imprimir
+          </li>
+        </ul>
+
+        <div class="price-block">
+          <p class="price-old">De R$ 39,90 por apenas</p>
+          <p class="price-main"><small>R$</small>9,90</p>
+          <p class="price-sub">Pagamento único • Sem mensalidades • Acesso vitalício</p>
+        </div>
+
+        <a href="https://pay.lowify.com.br/checkout?product_id=NEc8rv" target="_blank" rel="noopener noreferrer" class="btn-primary offer-cta">
+          Quero Baixar Meu Ebook Agora
+          <svg class="icon-sm" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+
+        <div class="guarantee-badge">
+          <div class="guarantee-icon">
+            <svg class="icon-md" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <polyline points="9 12 11 14 15 10"></polyline>
+            </svg>
+          </div>
+          <div>
+            <strong>Garantia Incondicional de 7 Dias</strong>
+            <span>Se por qualquer motivo você não amar o ebook, basta solicitar o reembolso dentro de 7 dias e devolvemos 100% do seu valor.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. PERGUNTAS FREQUENTES (FAQ) -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Tire Suas Dúvidas</span>
+        <h2>Perguntas Frequentes</h2>
+        <p>Tudo o que você precisa saber antes de garantir o seu exemplar.</p>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button type="button" class="faq-question" aria-expanded="false">
+            Como vou receber o ebook após a compra?
+            <svg class="faq-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Assim que o pagamento for confirmado, você recebe o link para download imediato do arquivo em PDF diretamente no seu e-mail. É rápido, seguro e você pode ler no celular, tablet, computador ou imprimir se preferir.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question" aria-expanded="false">
+            As receitas são difíceis ou exigem ingredientes caros?
+            <svg class="faq-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Não! O ebook foi pensado justamente para ser prático e acessível: ingredientes fáceis de encontrar em qualquer mercado, medidas exatas em xícaras, colheres e gramas e um passo a passo direto ao ponto.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question" aria-expanded="false">
+            Por quanto tempo terei acesso ao material?
+            <svg class="faq-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              O acesso é vitalício. Após baixar o PDF, ele fica salvo com você para consultar neste Natal e em todas as próximas celebrações em família.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question" aria-expanded="false">
+            E se eu não gostar do ebook?
+            <svg class="faq-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Você conta com a garantia incondicional de 7 dias. Caso não fique satisfeito por qualquer motivo, basta solicitar o reembolso dentro desse prazo para receber 100% do valor pago de volta.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. RODAPÉ -->
+  <footer class="footer">
+    <div class="container">
+      <strong>Receitas de Natal — Gostosas, Fáceis e Cheias de Tradição</strong>
+      <p>&copy; <span id="current-year"></span> Todos os direitos reservados.</p>
+      <p>Produto digital em formato PDF • Os tempos de forno e quantidades podem variar conforme o equipamento utilizado.</p>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT PURO (FAQ + ANO ATUAL) -->
+  <script>
+    (function () {
+      // Atualiza o ano no rodapé automaticamente
+      var yearEl = document.getElementById('current-year');
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+      }
+
+      // Acordeão interativo do FAQ
+      var items = document.querySelectorAll('.faq-item');
+      items.forEach(function (item) {
+        var btn = item.querySelector('.faq-question');
+        var answer = item.querySelector('.faq-answer');
+
+        btn.addEventListener('click', function () {
+          var isOpen = item.classList.contains('open');
+
+          // Fecha os demais itens
+          items.forEach(function (other) {
+            other.classList.remove('open');
+            other.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+            other.querySelector('.faq-answer').style.maxHeight = null;
+          });
+
+          // Abre o item clicado se estava fechado
+          if (!isOpen) {
+            item.classList.add('open');
+            btn.setAttribute('aria-expanded', 'true');
+            answer.style.maxHeight = answer.scrollHeight + 'px';
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
